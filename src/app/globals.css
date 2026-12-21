@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@font-face { font-family: "Cabinet Grotesk"; src: url("/fonts/CabinetGrotesk-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Satoshi"; src: url("/fonts/Satoshi-Variable.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+
+/* ---------- tokens (marca Uniautónoma: azul, amarillo, naranja, celeste) ---------- */
+@theme {
+  --color-azul: #243b8e;
+  --color-noche: #101a4a;
+  --color-celeste: #1c9dd8;
+  --color-amarillo: #fcc202;
+  --color-naranja: #f08600;
+  --color-papel: #f6f6f3;
+  --color-blanco: #ffffff;
+  --color-tinta: #0d1330;
+  --color-tinta-suave: #4a5070;
+  --font-display: "Cabinet Grotesk", "Satoshi", system-ui, sans-serif;
+  --font-sans: "Satoshi", system-ui, sans-serif;
+  --ease-salida: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  --margen: clamp(16px, 2.4vw, 36px);
+  --s-pequeno: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
+  --s-texto: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --s-entrada: clamp(1.3rem, 1.1rem + 0.8vw, 1.75rem);
+  --s-titulo: clamp(2.4rem, 1.4rem + 4vw, 5.25rem);
+  --s-gigante: clamp(3.4rem, 1rem + 9vw, 10.5rem);
+  --nav-h: 72px;
+  color-scheme: light;
+}
+
+html { scrollbar-gutter: stable; -webkit-text-size-adjust: 100%; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: clip; }
+html[data-intro="si"] { overflow: hidden; }
+body {
+  background: var(--color-papel);
+  color: var(--color-tinta);
+  font-family: var(--font-sans);
+  font-size: var(--s-texto);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, .display { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.03em; line-height: 0.98; text-wrap: balance; }
+p { text-wrap: pretty; }
+::selection { background: var(--color-amarillo); color: var(--color-tinta); }
+:focus-visible { outline: 3px solid var(--color-celeste); outline-offset: 3px; border-radius: 2px; }
+img { display: block; max-width: 100%; }
+button { cursor: pointer; font: inherit; color: inherit; background: none; border: 0; padding: 0; }
+
+.saltar { position: fixed; left: var(--margen); top: -100px; z-index: 200; background: var(--color-amarillo); color: var(--color-tinta); padding: 12px 18px; font-weight: 700; }
+.saltar:focus { top: 12px; }
+
+/* ---------- botones (rectángulo sólido, esquinas rectas) ---------- */
+.btn { display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 26px; font-weight: 700; font-size: 1rem; letter-spacing: 0; transition: transform .35s var(--ease-salida), background-color .25s, color .25s; }
+.btn:active { transform: scale(.97); }
+.btn-amarillo { background: var(--color-amarillo); color: var(--color-tinta); }
+.btn-amarillo:hover { background: #ffd23a; }
+.btn-tinta { background: var(--color-tinta); color: var(--color-blanco); }
+.btn-tinta:hover { background: var(--color-azul); }
+.btn .flecha { transition: transform .35s var(--ease-salida); }
+.btn:hover .flecha { transform: translateX(4px); }
+.enlace { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; text-decoration-color: var(--color-amarillo); transition: text-decoration-color .25s; }
+.enlace:hover { text-decoration-color: currentColor; }
+
+/* ---------- entrada de piezas (estado inicial en CSS; GSAP lo termina) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .js .sube { opacity: 0; transform: translateY(26px); }
+  /* red de seguridad: si la animación no arrancó, todo se ve */
+  .js.listo:not(.anim) .sube { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
