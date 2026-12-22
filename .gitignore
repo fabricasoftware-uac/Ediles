@@ -4,3 +4,4 @@ out
 .taste-skill
 *.tsbuildinfo
 next-env.d.ts
+.wrangler
